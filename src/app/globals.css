@@ -3,18 +3,6 @@
 @tailwind utilities;
 
 body {
-  font-family: 'Lato', sans-serif;
-  background-color: #ffa948;
-  color: #ffffff;
   margin: 0;
   padding: 0;
-  height: 100%;
-}
-
-Footer {
-  background-color: #ffedca;
-  padding: 1rem;
-  text-align: center;
-  margin-top: 100%;
-  border-top: 1px solid #ccc;   
 }

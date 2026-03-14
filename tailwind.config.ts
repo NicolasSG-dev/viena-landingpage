@@ -9,7 +9,7 @@ const config: Config = {
     extend: {
       colors: {
         brand: {
-          50:  '#fdf8f0',
+          50: '#fdf8f0',
           100: '#faefd9',
           200: '#f4dab0',
           300: '#ecc07f',
@@ -21,11 +21,12 @@ const config: Config = {
           900: '#4a2810',
         },
         cream: {
-          50:  '#fffdf7',
+          50: '#fffdf7',
           100: '#fdf6e3',
           200: '#f9ecc6',
         },
         bark: {
+          600: '#7a5230',
           700: '#5c3d1e',
           800: '#3e2a12',
           900: '#1e1208',
@@ -33,7 +34,7 @@ const config: Config = {
       },
       fontFamily: {
         display: ['Playfair Display', 'serif'],  // ← títulos
-        body:    ['Lato', 'sans-serif'],          // ← cuerpo
+        body: ['Lato', 'sans-serif'],          // ← cuerpo
       },
     },
   },
