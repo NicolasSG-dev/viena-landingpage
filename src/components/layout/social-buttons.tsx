@@ -11,7 +11,7 @@ type SocialLink = {
 const SOCIAL_LINKS: SocialLink[] = [
     {
         label: "WhatsApp",
-        href: "https://wa.me/573000000000",
+        href: "https://wa.me/573116250210",
         color: "bg-[#25D366]",
         hoverColor: "hover:bg-[#1ebe5d]",
         icon: (
@@ -28,7 +28,7 @@ const SOCIAL_LINKS: SocialLink[] = [
     },
     {
         label: "Instagram",
-        href: "https://instagram.com/pantolima",
+        href: "https://www.instagram.com/pantolima_istmina?igsh=MW90bjhjbHkwYzI0aw==",
         color: "bg-gradient-to-br from-[#f9ce34] via-[#ee2a7b] to-[#6228d7]",
         hoverColor: "hover:brightness-110",
         icon: (
@@ -44,7 +44,7 @@ const SOCIAL_LINKS: SocialLink[] = [
     },
     {
         label: "Facebook",
-        href: "https://facebook.com/pantolima",
+        href: "https://www.facebook.com/share/1EkH2JncJs/",
         color: "bg-[#1877F2]",
         hoverColor: "hover:bg-[#0d65d9]",
         icon: (

@@ -31,15 +31,15 @@ export function Navbar() {
       />
 
       {/* ── Navbar ────────────────────────────────────────────────────────── */}
-      <nav className="fixed top-0 w-full h-auto px-4 pt-6 md:p-4 bg-black/40 backdrop-blur-sm z-50">
-        <div className="flex items-center justify-between">
+      <nav className="fixed top-0 w-full h-16 px-4 bg-black/40 backdrop-blur-sm z-50">
+        <div className="flex items-center justify-between h-full">
           {/* Logo */}
           <Image
             src="/assets/logo.png"
             alt="Pan Tolima"
-            width={45}
-            height={45}
-            className="rounded-full ml-4"
+            width={38}
+            height={38}
+            className="rounded-full my-1 md:ml-3"
           />
 
           {/* Links — solo desktop */}

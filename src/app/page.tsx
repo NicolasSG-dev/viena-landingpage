@@ -58,9 +58,9 @@ export default function Home() {
       {/* ── Hero ── */}
       <section
         id="inicio"
-        className="w-full min-h-screen bg-[url('/assets/headerback.jpg')] bg-cover bg-center flex flex-col items-center justify-start pt-56 px-8 md:pt-48"
+        className="w-full min-h-screen bg-[url('/assets/headerback.jpg')] bg-cover bg-center flex flex-col items-center justify-start pt-48 px-8 md:pt-44"
       >
-        <div className="max-w-lg md:max-w-2xl flex flex-col items-center text-center p-4 px-1 rounded-lg">
+        <div className="max-w-lg md:max-w-2xl flex flex-col items-center text-center p-4">
           <p className="text-white font-medium text-base md:text-xl mb-4 tracking-widest uppercase">
             PANADERIA Y PASTELERIA
           </p>
