@@ -21,8 +21,8 @@ const montserrat = Montserrat({
 })
 
 export const metadata: Metadata = {
-  title: 'Pan Tolima',
-  description: 'Panadería artesanal',
+  title: 'VIENA PANADERIA',
+  description: 'Panadería y Pastelería en Galicia, Pereira-Colombia',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
