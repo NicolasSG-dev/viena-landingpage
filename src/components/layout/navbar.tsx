@@ -6,8 +6,8 @@ import Image from "next/image";
 
 const NAV_LINKS = [
   { label: "Inicio", href: "#inicio" },
-  { label: "Productos", href: "#productos" },
   { label: "Nosotros", href: "#nosotros" },
+  { label: "Productos", href: "#productos" },
   { label: "Contacto", href: "#contacto" },
 ];
 
@@ -35,7 +35,7 @@ export function Navbar() {
         <div className="flex items-center justify-between h-full">
           {/* Logo */}
           <Image
-            src="/assets/logo.png"
+            src="/assets/logo.webp"
             alt="Pan Tolima"
             width={38}
             height={38}

@@ -1,51 +1,52 @@
 import Image from "next/image";
 import { ProductCarousel } from "@/src/components/sections/ProductCarousel";
+import { ExploreProductsModal } from "@/src/components/sections/ExploreProductsModal";
 
 const PRODUCTS = [
   {
-    img: "/assets/pan.jpg",
+    img: "/assets/pan.webp",
     title: "Panadería",
     description:
       "Masa madre fermentada 24 horas, corteza crujiente y miga esponjosa.",
   },
   {
-    img: "/assets/pasteleria.png",
+    img: "/assets/pasteleria.webp",
     title: "Pastelería",
     description:
       "Elaborados con ingredientes frescos y decorados a mano con delicadeza.",
   },
   {
-    img: "/assets/hojaldre.jpg",
+    img: "/assets/hojaldre.webp",
     title: "Hojaldre",
     description:
       "Capas finas y mantecosas, horneados a la perfección para un sabor irresistible.",
   },
   {
-    img: "/assets/desayunos.jpg",
+    img: "/assets/desayunos.webp",
     title: "Desayunos",
     description:
       "Una selección deliciosa de panes y pasteles para comenzar tu día con.",
   },
   {
-    img: "/assets/desayunos.jpg",
+    img: "/assets/desayunos.webp",
     title: "Desayunos",
     description:
       "Una selección deliciosa de panes y pasteles para comenzar tu día con.",
   },
   {
-    img: "/assets/desayunos.jpg",
+    img: "/assets/desayunos.webp",
     title: "Desayunos",
     description:
       "Una selección deliciosa de panes y pasteles para comenzar tu día con.",
   },
   {
-    img: "/assets/desayunos.jpg",
+    img: "/assets/desayunos.webp",
     title: "Desayunos",
     description:
       "Una selección deliciosa de panes y pasteles para comenzar tu día con.",
   },
   {
-    img: "/assets/desayunos.jpg",
+    img: "/assets/desayunos.webp",
     title: "Desayunos",
     description:
       "Una selección deliciosa de panes y pasteles para comenzar tu día con.",
@@ -58,13 +59,13 @@ export default function Home() {
       {/* ── Hero ── */}
       <section
         id="inicio"
-        className="w-full min-h-screen bg-[url('/assets/headerback.jpg')] bg-cover bg-center flex flex-col items-center justify-start pt-48 px-8 md:pt-44"
+        className="w-full min-h-screen bg-[url('/assets/headerback.webp')] bg-cover bg-center flex flex-col items-center justify-start pt-48 px-8 md:pt-40"
       >
         <div className="max-w-lg md:max-w-2xl flex flex-col items-center text-center p-4">
           <p className="text-white font-medium text-base md:text-xl mb-4 tracking-widest uppercase">
             PANADERIA Y PASTELERIA
           </p>
-          <img src="/assets/logo.png" alt="" className="w-56 h-56 rounded-full hover:scale-110 transition-all duration-300" />
+          <img src="/assets/logo.webp" alt="" className="w-56 h-56 rounded-full hover:scale-110 transition-all duration-300" />
           <p className="text-white text-lg md:text-2xl mt-8 font-sans tracking-wide leading-relaxed opacity-90">
             Horneamos con pasión cada día, usando recetas tradicionales e
             ingredientes de la más alta calidad.
@@ -112,6 +113,8 @@ export default function Home() {
           Elaborados cada mañana con ingredientes frescos y recetas de tradición
           familiar.
         </p>
+
+        <ExploreProductsModal />
 
         <ProductCarousel products={PRODUCTS} />
       </section>
