@@ -36,7 +36,7 @@ export function Navbar() {
           {/* Logo */}
           <Image
             src="/assets/logo.png"
-            alt="Pan Tolima"
+            alt="Viena"
             width={38}
             height={38}
             className="rounded-full my-1 md:ml-3"

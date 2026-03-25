@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { ProductCarousel } from "@/src/components/sections/ProductCarousel";
+import { ExploreProductsModal } from "@/src/components/sections/ExploreProductsModal";
 
 const PRODUCTS = [
   {
@@ -103,15 +104,17 @@ export default function Home() {
       {/* ── Productos ── */}
       <section
         id="productos"
-        className="w-full bg-[#f2eee9] text-center px-8 md:px-20 py-40 md:py-32 flex flex-col items-center justify-center"
+        className="w-full bg-[#f2eee9] text-center px-8 md:px-20 py-48 md:py-32 flex flex-col items-center justify-center"
       >
-        <h2 className="text-bark-900 font-display font-semibold text-3xl md:text-4xl">
+        <h2 className="text-bark-900 font-display font-semibold text-3xl md:text-4xl -mt-10">
           Nuestros Productos
         </h2>
-        <p className="text-[#817065] mt-3 mb-10 max-w-lg">
+        <p className="text-[#817065] mt-3 mb-5 max-w-lg">
           Elaborados cada mañana con ingredientes frescos y recetas de tradición
           familiar.
         </p>
+
+        <ExploreProductsModal />
 
         <ProductCarousel products={PRODUCTS} />
       </section>

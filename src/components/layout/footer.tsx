@@ -32,7 +32,7 @@ export function Footer() {
 
       {/* Divider + copyright */}
       <div className="max-w-5xl mx-auto px-6 mt-10 pt-6 border-t border-bark-700 flex flex-col md:flex-row justify-between items-center gap-2 text-xs text-cream-200/60">
-        <p>© 2026 Pan Tolima · Todos los derechos reservados.</p>
+        <p>© 2026 VIENA · Todos los derechos reservados.</p>
         <p>Hecho con ❤️ en el Chocó</p>
       </div>
     </footer>
