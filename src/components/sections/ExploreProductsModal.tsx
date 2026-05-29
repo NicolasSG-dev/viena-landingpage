@@ -96,10 +96,37 @@ const PRODUCTS_BY_CATEGORY: Record<Category, ProductItem[]> = {
 
 export function ExploreProductsModal() {
   const [isOpen, setIsOpen] = useState(false);
+  const [animateIn, setAnimateIn] = useState(false);
   const [activeCategory, setActiveCategory] = useState<Category>("Panes");
   const [showLeftArrow, setShowLeftArrow] = useState(false);
   const [showRightArrow, setShowRightArrow] = useState(false);
   const tabsRef = useRef<HTMLDivElement | null>(null);
+  const closeTimerRef = useRef<number | null>(null);
+
+  const MODAL_ANIM_MS = 220;
+
+  const openModal = () => {
+    if (closeTimerRef.current) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    setIsOpen(true);
+    setAnimateIn(false);
+    // Al siguiente frame aplicamos las clases para que se dispare la transición.
+    requestAnimationFrame(() => setAnimateIn(true));
+  };
+
+  const closeModal = () => {
+    if (!isOpen) return;
+
+    setAnimateIn(false);
+    if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
+
+    closeTimerRef.current = window.setTimeout(() => {
+      setIsOpen(false);
+      closeTimerRef.current = null;
+    }, MODAL_ANIM_MS);
+  };
 
   const products = useMemo(
     () => PRODUCTS_BY_CATEGORY[activeCategory],
@@ -133,6 +160,12 @@ export function ExploreProductsModal() {
     };
   }, [isOpen]);
 
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
+    };
+  }, []);
+
   const scrollTabs = (direction: "left" | "right") => {
     const node = tabsRef.current;
     if (!node) return;
@@ -148,24 +181,32 @@ export function ExploreProductsModal() {
     <>
       <button
         type="button"
-        onClick={() => setIsOpen(true)}
-        className="mb-10 inline-flex items-center justify-center rounded-2xl bg-amber-500 px-6 py-3 text-base font-medium text-white shadow-lg transition-all duration-300 hover:bg-amber-600 active:scale-95"
+        onClick={openModal}
+        className="mb-10 inline-flex items-center justify-center rounded-2xl bg-amber-500 px-6 py-3 text-base font-medium text-white shadow-lg transition-all duration-500 hover:bg-amber-600 active:scale-95"
       >
         Explorar productos
       </button>
 
       {isOpen && (
         <div
-          className="fixed inset-0 z-[70] flex items-end justify-center bg-black/55 p-0 md:items-center md:p-6"
-          onClick={() => setIsOpen(false)}
+          className={`fixed inset-0 z-[70] flex items-end justify-center bg-black/55 p-0 md:items-center md:p-6 transition-opacity duration-200 ${
+            animateIn ? "opacity-100" : "opacity-0"
+          }`}
+          onClick={closeModal}
         >
           <div
-            className="relative flex h-[88vh] w-full flex-col rounded-t-2xl bg-[#f8f5f2] p-4 shadow-2xl md:h-auto md:max-h-[86vh] md:max-w-5xl md:rounded-2xl md:p-6"
+            className={`relative flex h-[88vh] w-full flex-col rounded-t-2xl bg-[#f8f5f2] p-4 shadow-2xl transition-all duration-200 ease-out md:h-auto md:max-h-[86vh] md:max-w-5xl md:rounded-2xl md:p-6 ${
+              animateIn
+                ? "translate-y-0 opacity-100 md:scale-100"
+                : "translate-y-6 opacity-0 md:translate-y-4 md:scale-95"
+            }`}
             onClick={(event) => event.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
           >
             <button
               type="button"
-              onClick={() => setIsOpen(false)}
+              onClick={closeModal}
               className="absolute right-3 top-3 rounded-full p-2 text-bark-900 transition-colors hover:bg-black/10"
               aria-label="Cerrar modal de productos"
             >
